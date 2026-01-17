@@ -12,19 +12,12 @@ stages:
     displayName: Build Java using Maven
     steps:
     - task: PowerShell@2
-      displayName: Debug Java & Maven
       inputs:
-        targetType: 'inline'
+        targetType: inline
         script: |
-          Write-Host "Checking Java..."
+          echo JAVA_HOME=$env:JAVA_HOME
           java -version
-
-          Write-Host "Checking Maven..."
           mvn -version
-
-          Write-Host "Running Maven build..."
-          mvn clean package
-
 
     - task: PublishPipelineArtifact@1
       displayName: Publish WAR Artifact
