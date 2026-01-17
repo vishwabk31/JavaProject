@@ -1,0 +1,33 @@
+trigger:
+- noon
+
+pool:
+  name: vb26
+
+stages:
+- stage: Build
+  displayName: Build Java Login App
+  jobs:
+  - job: mvnpackage
+    displayName: Build Java using Maven
+    steps:
+    - task: JavaToolInstaller@1
+      displayName: Install JDK 8
+      inputs:
+        versionSpec: '8'
+        jdkArchitectureOption: 'x64'
+        jdkSourceOption: 'PreInstalled'
+
+    - task: PowerShell@2
+      displayName: Maven Clean Package
+      inputs:
+        targetType: 'inline'
+        script: |
+          mvn clean package
+
+    - task: PublishPipelineArtifact@1
+      displayName: Publish WAR Artifact
+      inputs:
+        targetPath: '$(Build.SourcesDirectory)/target/JavaLoginShowcase.war'
+        artifact: 'war_artifacts'
+        publishLocation: 'pipeline'
