@@ -16,7 +16,7 @@ stages:
       inputs:
         versionSpec: '8'
         jdkArchitectureOption: 'x64'
-        jdkSourceOption: 'PreInstalled'
+        jdkSourceOption: 'AzureStorage'
 
     - task: PowerShell@2
       displayName: Maven Clean Package
