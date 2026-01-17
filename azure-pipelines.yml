@@ -6,22 +6,36 @@ pool:
 
 stages:
 - stage: Build
-  displayName: Build Java Login App
+  displayName: Build Java WAR Application
   jobs:
-  - job: mvnpackage
-    displayName: Build Java using Maven
+  - job: BuildWAR
+    displayName: Maven Build Job
     steps:
-    - task: PowerShell@2
-      inputs:
-        targetType: inline
-        script: |
-          echo JAVA_HOME=$env:JAVA_HOME
-          java -version
-          mvn -version
 
+    # STEP 1: Verify Java & Maven
+    - script: |
+        echo ==== Java Version ====
+        java -version
+
+        echo ==== Maven Version ====
+        mvn -version
+      displayName: Verify Java and Maven
+
+    # STEP 2: Maven Build (WAR creation)
+    - script: |
+        echo ==== Maven Clean Package ====
+        mvn clean package -B
+      displayName: Build WAR using Maven
+
+    # STEP 3: Debug – Check target folder
+    - script: |
+        echo ==== Target Folder Contents ====
+        dir $(Build.SourcesDirectory)\target
+      displayName: Check target folder
+
+    # STEP 4: Publish WAR Artifact
     - task: PublishPipelineArtifact@1
       displayName: Publish WAR Artifact
       inputs:
-        targetPath: '$(Build.SourcesDirectory)/target/login-app.war'
+        targetPath: '$(Build.SourcesDirectory)/target'
         artifact: 'war_artifacts'
-        publishLocation: 'pipeline'
