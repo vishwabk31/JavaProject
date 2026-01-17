@@ -23,6 +23,7 @@ stages:
       inputs:
         targetType: 'inline'
         script: |
+          java -version
           mvn clean package
 
     - task: PublishPipelineArtifact@1
