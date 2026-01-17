@@ -22,6 +22,6 @@ stages:
     - task: PublishPipelineArtifact@1
       displayName: Publish WAR Artifact
       inputs:
-        targetPath: '$(Build.SourcesDirectory)/$(Build.SourcesDirectory)/target/*.war'
+        targetPath: '$(Build.SourcesDirectory)/target/*.war'
         artifact: 'war_artifacts'
         publishLocation: 'pipeline'
