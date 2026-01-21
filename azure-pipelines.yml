@@ -41,34 +41,32 @@ stages:
         artifact: 'war_artifacts'
 
 - stage: deployToJava
-  displayName: Deploy to Java
-  dependsOn: BuildAndPackage
+  displayName: Deploy to Tomcat VM
+  dependsOn: Build
   jobs:
   - deployment: deploytovm
+    displayName: Deploy WAR to Tomcat
     environment:
       name: java
-      # resourceName: vb-vm1
       resourceType: virtualMachine
     strategy:
       runOnce:
         deploy:
           steps:
 
-          # - task: DownloadPipelineArtifact@2
-          #   displayName: Download UI Artifact
-          #   inputs:
-          #     artifact: 'todo-ui'
-          #     path: '$(Pipeline.Workspace)/todo-ui'
           - task: DownloadPipelineArtifact@2
+            displayName: Download WAR Artifact
             inputs:
               buildType: 'current'
               artifactName: 'war_artifacts'
-              targetPath: '$(Pipeline.Workspace)'
+              targetPath: '$(Pipeline.Workspace)/war'
+
           - task: Bash@3
-            displayName: Copy files to Nginx
+            displayName: Deploy WAR to Tomcat
             inputs:
               targetType: 'inline'
               script: |
-                sudo cp -r $(Pipeline.Workspace)/todo-ui/* /var/lib/tomcat10/webapps/
+                echo "Deploying WAR to Tomcat..."
+                sudo cp $(Pipeline.Workspace)/war/*.war /var/lib/tomcat10/webapps/
+                sudo chown tomcat:tomcat /var/lib/tomcat10/webapps/*.war
                 sudo systemctl restart tomcat10
-
