@@ -44,7 +44,7 @@ stages:
   - deployment: deploytovm
     displayName: Deploy WAR to Tomcat
     environment:
-      name: Java-dev
+      name: java
       resourceType: virtualMachine
     strategy:
       runOnce:
