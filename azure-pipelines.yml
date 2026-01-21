@@ -2,7 +2,7 @@ trigger:
 - main
 
 pool:
-  name: vb26   # Windows agent
+  name: vb21  
 
 stages:
 # ================= BUILD STAGE =================
