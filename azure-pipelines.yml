@@ -2,7 +2,7 @@ trigger:
 - main
 
 pool:
-  name: vb26
+  name: vb26   # Windows agent
 
 stages:
 # ================= BUILD STAGE =================
@@ -14,26 +14,26 @@ stages:
     steps:
 
     - script: |
-        echo "==== Java Version ===="
+        echo ==== Java Version ====
         java -version
-        echo "==== Maven Version ===="
+        echo ==== Maven Version ====
         mvn -version
       displayName: Verify Java and Maven
 
     - script: |
-        echo "==== Maven Clean Package ===="
+        echo ==== Maven Clean Package ====
         mvn clean package -B
       displayName: Build WAR using Maven
 
     - script: |
-        echo "==== Target Folder Contents ===="
-        ls -l $(Build.SourcesDirectory)/target
+        echo ==== Target Folder Contents ====
+        dir $(Build.SourcesDirectory)\target
       displayName: Check target folder
 
     - task: PublishPipelineArtifact@1
       displayName: Publish WAR Artifact
       inputs:
-        targetPath: '$(Build.SourcesDirectory)/target'
+        targetPath: '$(Build.SourcesDirectory)\target'
         artifact: 'war_artifacts'
 
 # ================= DEPLOY STAGE =================
