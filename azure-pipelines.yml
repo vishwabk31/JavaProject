@@ -2,7 +2,7 @@ trigger:
 - main
 
 pool:
-  name: vb21  
+  name: vb-java  
 
 stages:
 # ================= BUILD STAGE =================
