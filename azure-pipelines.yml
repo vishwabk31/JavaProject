@@ -39,3 +39,36 @@ stages:
       inputs:
         targetPath: '$(Build.SourcesDirectory)/target'
         artifact: 'war_artifacts'
+
+- stage: deployToJava
+  displayName: Deploy to Java
+  dependsOn: BuildAndPackage
+  jobs:
+  - deployment: deploytovm
+    environment:
+      name: java
+      # resourceName: vb-vm1
+      resourceType: virtualMachine
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+
+          # - task: DownloadPipelineArtifact@2
+          #   displayName: Download UI Artifact
+          #   inputs:
+          #     artifact: 'todo-ui'
+          #     path: '$(Pipeline.Workspace)/todo-ui'
+          - task: DownloadPipelineArtifact@2
+            inputs:
+              buildType: 'current'
+              artifactName: 'war_artifacts'
+              targetPath: '$(Pipeline.Workspace)'
+          - task: Bash@3
+            displayName: Copy files to Nginx
+            inputs:
+              targetType: 'inline'
+              script: |
+                sudo cp -r $(Pipeline.Workspace)/todo-ui/* /var/lib/tomcat10/webapps/
+                sudo systemctl restart tomcat10
+
